@@ -3,40 +3,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>คลังคำศัพท์ของอ้วน - 3000 คำ</title>
+    <title>คลังคำศัพท์ของอ้วน - ระบบค้นหา 3000 คำ</title>
     <style>
-        body { font-family: 'Sarabun', sans-serif; background-color: #f4f7f6; padding: 20px; margin: 0; }
-        .controls { text-align: center; margin-bottom: 30px; position: sticky; top: 0; background: #f4f7f6; padding: 10px; z-index: 100; }
+        body { font-family: 'Sarabun', sans-serif; background-color: #f0f3f5; padding: 20px; margin: 0; }
+        .controls { 
+            text-align: center; margin-bottom: 30px; position: sticky; top: 0; 
+            background: rgba(240, 243, 245, 0.98); padding: 15px; z-index: 100; border-bottom: 2px solid #ddd;
+        }
+        .button-group { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 15px; }
         
-        button { 
-            padding: 10px 20px; font-size: 16px; cursor: pointer; border-radius: 8px; border: none;
-            background-color: #3498db; color: white; margin: 0 10px; transition: 0.3s;
+        /* สไตล์ช่องค้นหา */
+        .search-box { max-width: 400px; margin: 0 auto; position: relative; }
+        #searchInput { 
+            width: 100%; padding: 12px 20px; border-radius: 25px; border: 2px solid #3498db; 
+            font-size: 16px; outline: none; box-sizing: border-box;
         }
+        
+        button { padding: 10px 18px; font-size: 16px; cursor: pointer; border-radius: 8px; border: none; background-color: #3498db; color: white; transition: 0.3s; }
         button:hover { background-color: #2980b9; }
-        button:disabled { background-color: #bdc3c7; cursor: not-allowed; }
+        #goBtn { background-color: #27ae60; }
+        input[type="number"] { width: 60px; padding: 10px; border-radius: 8px; border: 1px solid #ccc; text-align: center; }
 
-        #current-day-display { font-size: 24px; font-weight: bold; color: #2c3e50; margin-bottom: 10px; display: block; }
-
-        #vocab-container { 
-            display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
-            gap: 20px; max-width: 1200px; margin: 0 auto; 
-        }
-        .word-card { 
-            background: white; padding: 25px; border-radius: 15px; 
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05); cursor: pointer; text-align: center;
-            border-top: 5px solid #3498db;
-        }
+        #vocab-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; max-width: 1200px; margin: 0 auto; }
+        .word-card { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); cursor: pointer; text-align: center; border-top: 5px solid #3498db; }
         .word-eng { color: #2980b9; font-size: 28px; margin: 0; font-weight: bold; }
         .word-reading { color: #e67e22; font-size: 18px; font-weight: bold; margin: 10px 0; }
-        .word-thai { color: #27ae60; font-size: 20px; }
+        .word-thai { color: #27ae60; font-size: 20px; font-weight: bold; }
     </style>
 </head>
 <body>
 
     <div class="controls">
-        <span id="current-day-display">กำลังโหลด...</span>
-        <button id="prevBtn">⬅️ ย้อนกลับ</button>
-        <button id="nextBtn">ถัดไป ➡️</button>
+        <span id="current-day-display" style="font-size: 22px; font-weight: bold; color: #2c3e50; display: block; margin-bottom: 10px;">📖 ระบบคำศัพท์ 3000 คำ</span>
+        
+        <div class="button-group">
+            <button id="prevBtn">⬅️ ย้อนกลับ</button>
+            <input type="number" id="dayInput" placeholder="วัน">
+            <button id="goBtn">ไป 🚀</button>
+            <button id="nextBtn">ถัดไป ➡️</button>
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="🔍 ค้นหาคำศัพท์ (อังกฤษ หรือ ไทย)...">
+        </div>
     </div>
     
     <div id="vocab-container"></div>
